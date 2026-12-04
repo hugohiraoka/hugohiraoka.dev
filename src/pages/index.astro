@@ -16,6 +16,20 @@ const regions = [
   { title: 'Asia', places: 'Mainland China · Hong Kong · Japan' },
 ];
 
+// Representative geographic positions, not individual worksite coordinates.
+const locations = [
+  { name: 'United States', longitude: -98, latitude: 39 },
+  { name: 'Brazil', longitude: -52, latitude: -10 },
+  { name: 'Peru', longitude: -75, latitude: -9 },
+  { name: 'Ecuador', longitude: -78, latitude: -1 },
+  { name: 'Mainland China', longitude: 104, latitude: 35 },
+  { name: 'Hong Kong', longitude: 114.17, latitude: 22.3 },
+  { name: 'Japan', longitude: 138, latitude: 36 },
+].map((place) => ({ ...place, x: (place.longitude + 180) * 2, y: (85 - place.latitude) * 2 }));
+
+// Simplified land outlines from Natural Earth public-domain geographic data.
+const landPath = 'M198,182L198,156L153,133L130,106L141,124L136,121L111,89L114,72L92,54L59,47L43,58L30,61L46,52L29,49L38,40L26,33L47,27L168,35L172,26L185,36L198,33L172,48L175,56L200,68L204,45L212,45L248,63L227,70L218,76L230,72L231,78L234,79L237,78L239,76L240,78L207,92L199,120L187,109L165,115L168,132L186,127L182,138L193,139L196,152L236,149L235,150L246,158L257,162L263,172L290,181L278,214L243,238L218,278L209,263L220,210L198,182ZM20,38L0,40L0,32L20,38ZM156,32L133,33L121,27L145,24L156,32ZM334,154L326,126L348,98L379,95L398,109L428,108L432,97L412,91L443,87L438,75L421,77L405,97L386,79L397,90L392,94L378,81L342,96L341,84L357,82L351,73L376,63L377,56L382,62L399,61L418,50L403,49L408,38L392,58L371,53L398,30L442,35L426,37L434,42L447,33L497,34L500,24L505,38L509,24L569,15L623,28L720,32L718,45L687,50L674,68L672,56L689,45L630,61L643,66L615,90L618,100L596,92L605,95L603,114L572,130L579,143L570,153L560,143L568,167L543,124L521,138L515,154L493,119L456,110L480,125L447,145L425,110L445,147L462,149L438,179L440,202L412,238L397,238L390,224L377,160L334,154ZM348,70L348,54L354,53L363,67L348,70ZM180,26L236,36L224,37L228,46L203,41L213,34L180,26ZM318,5L296,6L336,7L320,10L321,21L307,30L315,30L280,39L273,50L257,43L258,30L243,19L213,14L239,6L318,5ZM177,6L214,4L236,5L181,17L196,9L177,6ZM458,194L454,220L448,220L449,202L458,194ZM568,180L563,176L551,159L568,170L568,180ZM598,168L578,169L594,156L598,168ZM498,17L475,29L463,27L471,20L498,17ZM623,233L590,238L587,215L625,192L640,205L645,191L667,226L653,248L623,233ZM621,172L661,191L635,187L621,172ZM600,171L607,171L606,181L598,176L600,169L602,167L610,167L600,171ZM641,100L630,101L622,102L621,108L619,103L643,87L641,100Z';
+
 const roles = [
   'Vice President of Technology',
   'Vice President of Marketing Strategy',
@@ -53,7 +67,7 @@ const projects = [
 >
   <div class="relative min-h-screen overflow-hidden">
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[850px]" style="background: radial-gradient(ellipse at 90% 10%, #0e343d 0%, transparent 65%)"></div>
-    <div class="relative mx-auto max-w-6xl px-6 sm:px-10">
+    <div class="relative mx-auto max-w-7xl px-6 sm:px-10">
       <header class="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 py-7">
         <a href="/" aria-label="Home" class="text-xl font-extrabold tracking-tight">HH<span class="text-teal-300">.</span></a>
         <nav aria-label="Primary navigation" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-300 sm:gap-x-7">
@@ -61,19 +75,35 @@ const projects = [
         </nav>
       </header>
       <main>
-        <section class="flex min-h-[72vh] flex-col justify-center py-20 sm:py-28">
-          <p class="mb-8 text-xs font-semibold uppercase tracking-[.22em] text-teal-300">Engineering / Leadership / Global Business</p>
-          <p class="mb-6 text-xl font-medium text-slate-300 sm:text-2xl">Hugo Hiraoka</p>
-          <h1 class="text-4xl font-semibold leading-[1.1] tracking-[-.055em] sm:text-7xl lg:text-[5.2rem]">
-            Engineering systems.<br />
-            Building products.<br />
-            <span class="text-teal-300">Developing markets.</span>
-          </h1>
-          <p class="mt-8 max-w-3xl text-lg leading-8 text-slate-400">Technology executive and engineer working across telecommunications, software engineering, artificial intelligence and international business strategy.</p>
-          <div class="mt-10 flex flex-wrap gap-4">
-            <a href="#experience" class="rounded-lg bg-teal-300 px-6 py-3 font-semibold text-slate-950 transition hover:bg-teal-200">Explore my background <span aria-hidden="true">↗</span></a>
-            <a href="#connect" class="rounded-lg border border-white/20 px-6 py-3 font-medium hover:border-teal-300/70">Connect</a>
+        <section class="grid items-center gap-12 py-16 sm:py-24 lg:min-h-[70vh] lg:grid-cols-[1.8fr_1fr] lg:gap-14">
+          <div>
+            <p class="mb-7 text-xs font-semibold uppercase tracking-[.22em] text-teal-300">Engineering / Leadership / Global Business</p>
+            <h1 class="text-5xl font-semibold leading-none tracking-[-.055em] sm:text-6xl lg:text-7xl">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
+            <p class="mt-5 text-lg font-medium text-slate-200 sm:text-xl">Technology executive &amp; engineer</p>
+            <p class="mt-8 text-3xl font-medium leading-[1.18] tracking-[-.035em] sm:text-4xl">
+              Engineering systems.<br />
+              Building products.<br />
+              <span class="text-teal-300">Developing markets.</span>
+            </p>
+            <p class="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">Working across telecommunications, software engineering, artificial intelligence and international business strategy.</p>
+            <div class="mt-9 flex flex-wrap gap-4">
+              <a href="#experience" class="rounded-lg bg-teal-300 px-6 py-3 font-semibold text-slate-950 transition hover:bg-teal-200">Explore my background <span aria-hidden="true">↗</span></a>
+              <a href="#connect" class="rounded-lg border border-white/20 px-6 py-3 font-medium hover:border-teal-300/70">Connect</a>
+            </div>
           </div>
+          <aside aria-label="Professional profile at a glance" class="border-y border-white/15 py-6 lg:border-y-0 lg:border-l lg:py-2 lg:pl-8">
+            <p class="text-xs uppercase tracking-[.2em] text-teal-300">An international career</p>
+            <div class="mt-6 grid grid-cols-2 gap-5">
+              <div><p class="text-5xl font-semibold tracking-tight text-slate-100">03</p><p class="mt-2 text-sm text-slate-400">Continents</p></div>
+              <div><p class="text-5xl font-semibold tracking-tight text-slate-100">07</p><p class="mt-2 text-sm text-slate-400">Countries &amp; territories</p></div>
+            </div>
+            <div class="mt-7 divide-y divide-white/10 border-t border-white/10">
+              {['Executive leadership', 'Engineering & telecommunications', 'Software & artificial intelligence', 'International business strategy'].map((item, i) => (
+                <div class="flex items-center gap-4 py-4"><span class="font-mono text-xs text-teal-300">0{i + 1}</span><span class="text-sm font-medium text-slate-200">{item}</span></div>
+              ))}
+            </div>
+            <a class="mt-5 inline-block text-sm font-medium text-teal-300 hover:text-teal-200" href="#experience">Discover my global experience <span aria-hidden="true">↓</span></a>
+          </aside>
         </section>
 
         <section id="about" class="scroll-mt-24 border-t border-white/10 py-20">
@@ -94,16 +124,40 @@ const projects = [
           <p class="text-xs uppercase tracking-[.2em] text-teal-300">02 / Experience</p>
           <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">A global perspective.</h2>
           <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-400">My professional experience spans three continents, with work in the United States, Brazil, Peru, Ecuador, mainland China, Hong Kong and Japan. This international and multicultural background shapes my approach to technology, leadership, product development and global business.</p>
-          <div class="mt-10 grid gap-4 md:grid-cols-3">
-            {regions.map((region, i) => (
-              <article class="border-l border-teal-300/40 bg-white/[.025] p-6">
-                <p class="text-xs text-teal-300">0{i + 1} / Region</p>
-                <h3 class="mt-4 text-xl font-medium">{region.title}</h3>
-                <p class="mt-3 leading-7 text-slate-400">{region.places}</p>
-              </article>
-            ))}
-          </div>
-          <div class="mt-16 grid gap-10 md:grid-cols-2">
+          <figure class="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#0a1725]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-7">
+              <span class="font-mono text-xs uppercase tracking-widest text-slate-300">Global experience / 07 locations</span>
+              <span class="flex items-center gap-2 text-xs text-slate-400"><span class="h-2 w-2 rounded-full bg-teal-300"></span>Professional experience</span>
+            </div>
+            <div class="px-4 py-5 sm:px-8 sm:py-8">
+              <svg viewBox="-8 -8 736 306" class="h-auto w-full" role="img" aria-labelledby="world-title world-description">
+                <title id="world-title">International professional experience</title>
+                <desc id="world-description">A simplified world map highlighting the United States, Brazil, Peru, Ecuador, mainland China, Hong Kong and Japan. Markers represent approximate geographic positions.</desc>
+                <defs>
+                  <pattern id="map-grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#23374b" stroke-width=".65" /></pattern>
+                </defs>
+                <rect width="720" height="290" fill="url(#map-grid)" opacity=".65" />
+                <path d={landPath} fill="#1b3444" stroke="#355264" stroke-width=".7" stroke-linejoin="round" />
+                {locations.map((place) => (
+                  <g>
+                    <title>{place.name}</title>
+                    <circle cx={place.x} cy={place.y} r="8" fill="#5eead4" opacity=".17" />
+                    <circle cx={place.x} cy={place.y} r="3.4" fill="#5eead4" stroke="#08111e" stroke-width="1" />
+                  </g>
+                ))}
+              </svg>
+            </div>
+            <figcaption class="grid divide-y divide-white/10 border-t border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {regions.map((region, i) => (
+                <div class="p-5 sm:p-7">
+                  <p class="font-mono text-xs text-teal-300">0{i + 1} / Region</p>
+                  <h3 class="mt-3 text-lg font-semibold">{region.title}</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-300">{region.places}</p>
+                </div>
+              ))}
+            </figcaption>
+          </figure>
+          <div class="mt-14 grid gap-10 md:grid-cols-[1fr_1.3fr]">
             <div>
               <h3 class="text-2xl font-semibold">Leadership across technology and business.</h3>
               <p class="mt-5 leading-7 text-slate-400">Experience across executive management, technology strategy, marketing, product development and academia provides a multidisciplinary perspective on organizational challenges.</p>
@@ -111,7 +165,7 @@ const projects = [
             <div>
               <p class="mb-3 text-xs uppercase tracking-widest text-teal-300">Selected career roles</p>
               <ul class="divide-y divide-white/10">
-                {roles.map((role) => <li class="py-4 text-lg text-slate-200">{role}</li>)}
+                {roles.map((role) => <li class="py-4 text-xl font-medium tracking-tight text-slate-100">{role}</li>)}
               </ul>
             </div>
           </div>
@@ -120,14 +174,16 @@ const projects = [
         <section id="expertise" class="scroll-mt-24 border-t border-white/10 py-20">
           <p class="text-xs uppercase tracking-[.2em] text-teal-300">03 / Expertise</p>
           <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Connecting disciplines.</h2>
-          <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
             {expertise.map((item, i) => (
-              <article class="rounded-xl border border-white/10 bg-white/[.025] p-7 transition hover:border-teal-300/40">
-                <p class="text-sm text-teal-300">0{i + 1}</p>
-                <h3 class="mt-6 text-2xl font-semibold">{item.title}</h3>
-                <p class="mt-4 leading-7 text-slate-400">{item.text}</p>
-                <div class="mt-6 flex flex-wrap gap-2">
+              <article class="grid gap-4 py-7 md:grid-cols-[3rem_1fr_1.2fr] md:gap-6">
+                <p class="pt-1 font-mono text-sm text-teal-300">0{i + 1}</p>
+                <h3 class="text-2xl font-semibold tracking-tight">{item.title}</h3>
+                <div>
+                  <p class="leading-7 text-slate-400">{item.text}</p>
+                  <div class="mt-4 flex flex-wrap gap-2">
                   {item.tags.map((tag) => <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">{tag}</span>)}
+                  </div>
                 </div>
               </article>
             ))}
