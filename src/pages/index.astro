@@ -1,54 +1,259 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const navigation = [
+  ['About', '#about'],
+  ['Experience', '#experience'],
+  ['Expertise', '#expertise'],
+  ['Education', '#education'],
+  ['Work', '#work'],
+  ['Connect', '#connect'],
+];
+
+const regions = [
+  { title: 'North America', places: 'United States' },
+  { title: 'South America', places: 'Brazil · Peru · Ecuador' },
+  { title: 'Asia', places: 'Mainland China · Hong Kong · Japan' },
+];
+
+// Representative geographic positions, not individual worksite coordinates.
+const locations = [
+  { name: 'United States', longitude: -98, latitude: 39 },
+  { name: 'Brazil', longitude: -52, latitude: -10 },
+  { name: 'Peru', longitude: -75, latitude: -9 },
+  { name: 'Ecuador', longitude: -78, latitude: -1 },
+  { name: 'Mainland China', longitude: 104, latitude: 35 },
+  { name: 'Hong Kong', longitude: 114.17, latitude: 22.3 },
+  { name: 'Japan', longitude: 138, latitude: 36 },
+].map((place) => ({ ...place, x: (place.longitude + 180) * 2, y: (85 - place.latitude) * 2 }));
+
+// Simplified land outlines from Natural Earth public-domain geographic data.
+const landPath = 'M198,182L198,156L153,133L130,106L141,124L136,121L111,89L114,72L92,54L59,47L43,58L30,61L46,52L29,49L38,40L26,33L47,27L168,35L172,26L185,36L198,33L172,48L175,56L200,68L204,45L212,45L248,63L227,70L218,76L230,72L231,78L234,79L237,78L239,76L240,78L207,92L199,120L187,109L165,115L168,132L186,127L182,138L193,139L196,152L236,149L235,150L246,158L257,162L263,172L290,181L278,214L243,238L218,278L209,263L220,210L198,182ZM20,38L0,40L0,32L20,38ZM156,32L133,33L121,27L145,24L156,32ZM334,154L326,126L348,98L379,95L398,109L428,108L432,97L412,91L443,87L438,75L421,77L405,97L386,79L397,90L392,94L378,81L342,96L341,84L357,82L351,73L376,63L377,56L382,62L399,61L418,50L403,49L408,38L392,58L371,53L398,30L442,35L426,37L434,42L447,33L497,34L500,24L505,38L509,24L569,15L623,28L720,32L718,45L687,50L674,68L672,56L689,45L630,61L643,66L615,90L618,100L596,92L605,95L603,114L572,130L579,143L570,153L560,143L568,167L543,124L521,138L515,154L493,119L456,110L480,125L447,145L425,110L445,147L462,149L438,179L440,202L412,238L397,238L390,224L377,160L334,154ZM348,70L348,54L354,53L363,67L348,70ZM180,26L236,36L224,37L228,46L203,41L213,34L180,26ZM318,5L296,6L336,7L320,10L321,21L307,30L315,30L280,39L273,50L257,43L258,30L243,19L213,14L239,6L318,5ZM177,6L214,4L236,5L181,17L196,9L177,6ZM458,194L454,220L448,220L449,202L458,194ZM568,180L563,176L551,159L568,170L568,180ZM598,168L578,169L594,156L598,168ZM498,17L475,29L463,27L471,20L498,17ZM623,233L590,238L587,215L625,192L640,205L645,191L667,226L653,248L623,233ZM621,172L661,191L635,187L621,172ZM600,171L607,171L606,181L598,176L600,169L602,167L610,167L600,171ZM641,100L630,101L622,102L621,108L619,103L643,87L641,100Z';
+
+const roles = [
+  'Vice President of Technology',
+  'Vice President of Marketing Strategy',
+  'General Manager',
+  'Product Manager',
+  'College Professor',
+];
+
+const expertise = [
+  { title: 'Executive Leadership', text: 'Technology strategy, general management, marketing strategy and aligning technical capabilities with business objectives.', tags: ['Leadership', 'Management', 'Technology Strategy'] },
+  { title: 'Engineering & Telecommunications', text: 'Electrical engineering, satellite communications, wireless networks and complex technical systems.', tags: ['Satcom', 'Wireless Networks', 'Engineering'] },
+  { title: 'Software & Artificial Intelligence', text: 'Full-stack development, software architecture, machine learning and cloud-based applications.', tags: ['Software Architecture', 'AI/ML', 'Cloud'] },
+  { title: 'Business & Product Strategy', text: 'International market development, product management, customer experience and translating technology into business opportunities.', tags: ['Product Strategy', 'Market Development', 'MBA'] },
+];
+
+const education = [
+  { title: 'MSc in Artificial Intelligence', detail: 'Graduate studies', status: 'In progress' },
+  { title: 'Master of Business Administration (MBA)', detail: 'Business and management', status: 'Completed' },
+  { title: 'B.S. in Electrical Engineering', detail: 'The University of Kansas', status: 'Completed' },
+  { title: 'A.S. in Mobile Apps Development', detail: 'Software and application development', status: 'Completed' },
+  { title: 'Postgraduate Program in Artificial Intelligence & Machine Learning', detail: 'Artificial intelligence and applied machine learning', status: 'Completed' },
+  { title: 'Postgraduate Program in Wireless Networks', detail: 'Wireless communications and networking', status: 'Certification' },
+];
+
 const projects = [
-  { title: 'FewFiu', type: 'Social platform · Full-stack', text: 'An exploration of new ways to connect people with places, nature, and meaningful entities.', href: 'https://fewfiu.com', action: 'Project website' },
-  { title: 'TeleportOps', type: 'Operations · Workforce software', text: 'Scheduling, workforce coordination, timesheets, and operational reporting in one product.', href: 'https://tops.beegoritmo.com', action: 'Explore application' },
-  { title: 'Beegoritmo', type: 'Application hub · Product showcase', text: 'A home for software applications and experiments developed under Plutonian Labs.', href: 'https://beegoritmo.com', action: 'Visit the hub' },
+  { title: 'FewFiu', type: 'Product innovation · Geospatial technology', text: 'A location-aware platform exploring new ways to connect people with places, communities, nature and meaningful entities.', href: 'https://fewfiu.com', action: 'Explore project' },
+  { title: 'Vessel Finder', type: 'Geospatial systems · Maritime technology', text: 'An interactive mapping project exploring maritime vessel positions, ports and satellite coverage through geospatial visualization.', href: 'https://github.com/Plutonian-Labs/vessel-finder', action: 'Explore repository' },
+  { title: 'Beegoritmo', type: 'Software · Product showcase', text: 'An application hub showcasing software products, digital tools and technology experiments.', href: 'https://beegoritmo.com', action: 'Visit platform' },
 ];
 ---
-<BaseLayout>
+
+<BaseLayout
+  title="Hugo Hiraoka | Technology, Engineering & Global Business"
+  description="Hugo Hiraoka — technology executive and engineer with international experience in telecommunications, software engineering, artificial intelligence and business strategy."
+>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="relative min-h-screen overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-40" style="background: radial-gradient(ellipse 45rem 35rem at 90% 10%, #0e4c54 0%, transparent 68%)"></div>
-    <div class="relative mx-auto max-w-6xl px-6 sm:px-10">
-      <header class="flex items-center justify-between border-b border-white/10 py-7">
-        <a href="/" aria-label="Home" class="text-lg font-extrabold tracking-tight">HH<span class="text-teal-300">.</span></a>
-        <nav aria-label="Primary navigation" class="flex gap-5 sm:gap-9 text-sm text-slate-300">
-          <a class="transition hover:text-teal-300" href="#about">About</a>
-          <a class="transition hover:text-teal-300" href="#work">Work</a>
-          <a class="transition hover:text-teal-300" href="#connect">Connect</a>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[760px]" style="background: radial-gradient(ellipse at 88% 0%, #10323a 0%, transparent 64%)"></div>
+    <div class="relative mx-auto max-w-7xl px-6 sm:px-10">
+      <header class="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 py-7">
+        <a href="/" aria-label="Home" class="text-xl font-extrabold tracking-tight">HH<span class="text-teal-300">.</span></a>
+        <nav aria-label="Primary navigation" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-300 sm:gap-x-7">
+          {navigation.map(([label, href]) => <a class="transition hover:text-teal-300" href={href}>{label}</a>)}
         </nav>
       </header>
-      <main>
-        <section class="flex min-h-[73vh] flex-col justify-center py-20 sm:py-28">
-          <p class="mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-teal-300/25 bg-teal-300/5 px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-teal-300"><span class="h-2 w-2 rounded-full bg-teal-300"></span>Engineering × Software × AI</p>
-          <p class="mb-4 text-lg text-slate-300 sm:text-xl">Hello, I'm Hugo Hiraoka.</p>
-          <h1 class="max-w-5xl text-5xl font-semibold leading-[1.07] tracking-[-.055em] sm:text-7xl lg:text-[5.8rem]">Building at the intersection of <span class="text-teal-300">systems</span> and possibility.</h1>
-          <p class="mt-8 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">Electrical and telecommunications engineering, full-stack software development, machine learning, and business strategy—brought together to turn complex ideas into useful products.</p>
-          <div class="mt-11 flex flex-wrap gap-4">
-            <a href="#work" class="rounded-lg bg-teal-300 px-6 py-3 font-semibold text-slate-950 transition hover:bg-teal-200">Explore my work <span aria-hidden="true">↗</span></a>
-            <a href="#connect" class="rounded-lg border border-white/20 px-6 py-3 font-medium transition hover:border-teal-300/70">Get in touch</a>
+      <main id="main-content" tabindex="-1">
+        <section aria-labelledby="hero-title" class="relative isolate pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24">
+          <div class="pointer-events-none absolute -right-10 top-0 -z-10 hidden h-full w-2/5 opacity-30 lg:block" aria-hidden="true" style="background: repeating-linear-gradient(90deg, transparent 0, transparent 79px, rgba(94,234,212,.08) 80px), repeating-linear-gradient(0deg, transparent 0, transparent 79px, rgba(94,234,212,.08) 80px); mask-image: radial-gradient(ellipse at 70% 35%, #000, transparent 75%)"></div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[.18em] text-teal-300 sm:text-sm">
+            <span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>
+            <span>Engineering</span><span class="text-slate-500">/</span>
+            <span>Leadership</span><span class="text-slate-500">/</span>
+            <span>Global business</span>
+          </div>
+
+          <h1 id="hero-title" class="mt-7 text-[clamp(3.25rem,9.3vw,8.5rem)] font-semibold leading-[.94] tracking-[-.07em] text-slate-100">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
+          <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology executive &amp; engineer</p>
+
+          <div class="mt-11 grid gap-7 border-t border-white/15 pt-8 md:grid-cols-[1.15fr_1fr] md:gap-12 lg:mt-14 lg:pt-10">
+            <p class="text-[clamp(1.75rem,3.2vw,3.35rem)] font-medium leading-[1.12] tracking-[-.045em] text-slate-100">
+              Engineering systems.<br />
+              Building products.<br />
+              <span class="text-teal-300">Developing markets.</span>
+            </p>
+            <div class="flex flex-col justify-center">
+              <p class="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">Bringing engineering, executive leadership and business strategy together across telecommunications, software and artificial intelligence.</p>
+              <div class="mt-7 flex flex-wrap items-center gap-5">
+                <a href="#experience" class="inline-flex items-center gap-3 rounded-md bg-teal-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-200">Explore my background <span aria-hidden="true">↗</span></a>
+                <a href="#connect" class="border-b border-slate-500 pb-1 text-sm font-medium text-slate-100 transition hover:border-teal-300 hover:text-teal-300">Get in touch <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/15 pt-6 sm:mt-16 sm:grid-cols-3 sm:gap-8 sm:pt-8">
+            <div>
+              <p class="font-mono text-3xl font-medium tracking-tight text-teal-300 sm:text-4xl">03</p>
+              <p class="mt-2 text-sm font-medium text-slate-200 sm:text-base">Continents</p>
+            </div>
+            <div>
+              <p class="font-mono text-3xl font-medium tracking-tight text-teal-300 sm:text-4xl">07</p>
+              <p class="mt-2 text-sm font-medium text-slate-200 sm:text-base">Countries &amp; territories</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <p class="text-3xl font-medium tracking-tight text-teal-300 sm:text-4xl">MBA</p>
+              <p class="mt-2 text-sm font-medium text-slate-200 sm:text-base">Engineering meets business</p>
+            </div>
           </div>
         </section>
-        <section id="about" class="scroll-mt-24 border-t border-white/10 py-20 sm:py-24">
-          <div class="grid gap-8 md:grid-cols-[1fr_2fr]">
-            <div><p class="text-xs uppercase tracking-[.2em] text-teal-300">01 / Perspective</p><h2 class="mt-4 text-3xl font-semibold tracking-tight">Beyond a single discipline.</h2></div>
-            <div class="space-y-5 text-lg leading-8 text-slate-300"><p>I work across engineering, software, and applied AI, connecting technical depth with product thinking and real-world constraints.</p><p class="text-slate-400">This site is a window into the systems I build, the problems I care about, and the ideas I'm exploring.</p></div>
+
+        <section id="about" class="scroll-mt-24 border-t border-white/10 py-20">
+          <div class="grid gap-10 md:grid-cols-[1fr_2fr]">
+            <div>
+              <p class="text-xs uppercase tracking-[.2em] text-teal-300">01 / Perspective</p>
+              <h2 class="mt-4 text-4xl font-semibold tracking-tight">Beyond a single discipline.</h2>
+            </div>
+            <div class="space-y-6 text-lg leading-8 text-slate-300">
+              <p>My professional background brings together engineering, executive leadership, international business and technology development.</p>
+              <p>I approach technology not only as an engineering challenge, but also as an opportunity to develop products, create business value and solve meaningful problems.</p>
+              <p class="text-slate-400">My experience spans telecommunications, software systems, artificial intelligence, product management, market development and higher education.</p>
+            </div>
           </div>
         </section>
-        <section id="work" class="scroll-mt-24 border-t border-white/10 py-20 sm:py-24">
-          <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-xs uppercase tracking-[.2em] text-teal-300">02 / Selected work</p><h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Projects & products.</h2></div><p class="max-w-sm text-sm text-slate-400">Some of the ideas and products I'm actively developing.</p></div>
-          <div class="grid gap-5 md:grid-cols-3">
-            {projects.map((p, i) => <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[.035] p-6 transition hover:border-teal-300/40"><p class="text-sm text-teal-300">0{i+1}</p><h3 class="mt-9 text-2xl font-semibold">{p.title}</h3><p class="mt-2 text-xs uppercase tracking-wider text-slate-500">{p.type}</p><p class="mt-6 grow leading-7 text-slate-300">{p.text}</p><a class="mt-9 inline-flex w-fit gap-2 font-semibold text-teal-300 hover:text-teal-200" href={p.href} target="_blank" rel="noopener noreferrer">{p.action}<span aria-hidden="true">↗</span></a></article>)}
+
+        <section id="experience" class="scroll-mt-24 border-t border-white/10 py-20">
+          <p class="text-xs uppercase tracking-[.2em] text-teal-300">02 / Experience</p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">A global perspective.</h2>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-400">My professional experience spans three continents, with work in the United States, Brazil, Peru, Ecuador, mainland China, Hong Kong and Japan. This international and multicultural background shapes my approach to technology, leadership, product development and global business.</p>
+          <figure class="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#0a1725]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-7">
+              <span class="font-mono text-xs uppercase tracking-widest text-slate-300">Global experience / 07 locations</span>
+              <span class="flex items-center gap-2 text-xs text-slate-400"><span class="h-2 w-2 rounded-full bg-teal-300"></span>Professional experience</span>
+            </div>
+            <div class="px-4 py-5 sm:px-8 sm:py-8">
+              <svg viewBox="-8 -8 736 306" class="h-auto w-full" role="img" aria-labelledby="world-title world-description">
+                <title id="world-title">International professional experience</title>
+                <desc id="world-description">A simplified world map highlighting the United States, Brazil, Peru, Ecuador, mainland China, Hong Kong and Japan. Markers represent approximate geographic positions.</desc>
+                <defs>
+                  <pattern id="map-grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#23374b" stroke-width=".65" /></pattern>
+                </defs>
+                <rect width="720" height="290" fill="url(#map-grid)" opacity=".65" />
+                <path d={landPath} fill="#1b3444" stroke="#355264" stroke-width=".7" stroke-linejoin="round" />
+                {locations.map((place) => (
+                  <g>
+                    <title>{place.name}</title>
+                    <circle cx={place.x} cy={place.y} r="8" fill="#5eead4" opacity=".17" />
+                    <circle cx={place.x} cy={place.y} r="3.4" fill="#5eead4" stroke="#08111e" stroke-width="1" />
+                  </g>
+                ))}
+              </svg>
+            </div>
+            <figcaption class="grid divide-y divide-white/10 border-t border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {regions.map((region, i) => (
+                <div class="p-5 sm:p-7">
+                  <p class="font-mono text-xs text-teal-300">0{i + 1} / Region</p>
+                  <h3 class="mt-3 text-lg font-semibold">{region.title}</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-300">{region.places}</p>
+                </div>
+              ))}
+            </figcaption>
+          </figure>
+          <div class="mt-14 grid gap-10 md:grid-cols-[1fr_1.3fr]">
+            <div>
+              <h3 class="text-2xl font-semibold">Leadership across technology and business.</h3>
+              <p class="mt-5 leading-7 text-slate-400">Experience across executive management, technology strategy, marketing, product development and academia provides a multidisciplinary perspective on organizational challenges.</p>
+            </div>
+            <div>
+              <p class="mb-3 text-xs uppercase tracking-widest text-teal-300">Selected career roles</p>
+              <ul class="divide-y divide-white/10">
+                {roles.map((role) => <li class="py-4 text-xl font-medium tracking-tight text-slate-100">{role}</li>)}
+              </ul>
+            </div>
           </div>
         </section>
-        <section id="connect" class="scroll-mt-24 border-t border-white/10 py-20 sm:py-24">
-          <p class="text-xs uppercase tracking-[.2em] text-teal-300">03 / Connect</p>
-          <h2 class="mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">Let's build something meaningful.</h2>
-          <p class="mt-5 max-w-xl text-slate-400">Interested in engineering, software development, applied AI, or collaboration? Explore my work or get in touch through GitHub.</p>
-          <a class="mt-8 inline-flex rounded-lg border border-white/20 px-6 py-3 font-medium hover:border-teal-300/70" href="https://github.com/hugohiraoka" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+
+        <section id="expertise" class="scroll-mt-24 border-t border-white/10 py-20">
+          <p class="text-xs uppercase tracking-[.2em] text-teal-300">03 / Expertise</p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Connecting disciplines.</h2>
+          <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {expertise.map((item, i) => (
+              <article class="grid gap-4 py-7 md:grid-cols-[3rem_1fr_1.2fr] md:gap-6">
+                <p class="pt-1 font-mono text-sm text-teal-300">0{i + 1}</p>
+                <h3 class="text-2xl font-semibold tracking-tight">{item.title}</h3>
+                <div>
+                  <p class="leading-7 text-slate-400">{item.text}</p>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                  {item.tags.map((tag) => <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">{tag}</span>)}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="education" class="scroll-mt-24 border-t border-white/10 py-20">
+          <p class="text-xs uppercase tracking-[.2em] text-teal-300">04 / Education &amp; Academia</p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">A commitment to continuous learning.</h2>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-400">A multidisciplinary academic background spanning electrical engineering, business administration, software development, wireless communications and artificial intelligence.</p>
+          <div class="mt-10 divide-y divide-white/10">
+            {education.map((item) => (
+              <article class="flex flex-wrap items-center justify-between gap-4 py-6">
+                <div class="min-w-0">
+                  <h3 class="text-xl font-medium">{item.title}</h3>
+                  <p class="mt-2 text-sm text-slate-400">{item.detail}</p>
+                </div>
+                <span class:list={['text-xs uppercase tracking-wider', item.status === 'In progress' ? 'text-teal-300' : 'text-slate-400']}>{item.status}</span>
+              </article>
+            ))}
+          </div>
+          <div class="mt-10 border-l-2 border-teal-300/60 pl-6">
+            <h3 class="text-xl font-semibold">Academic &amp; Teaching Experience</h3>
+            <p class="mt-3 leading-7 text-slate-400">Former college professor, with international academic experience and an ongoing interest in engineering education and emerging technologies.</p>
+          </div>
+        </section>
+
+        <section id="work" class="scroll-mt-24 border-t border-white/10 py-20">
+          <p class="text-xs uppercase tracking-[.2em] text-teal-300">05 / Selected Work</p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">From ideas to systems.</h2>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-400">Selected technology initiatives demonstrating product thinking, engineering capabilities and practical software development.</p>
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            {projects.map((project, i) => (
+              <article class="flex flex-col rounded-xl border border-white/10 bg-white/[.035] p-6 transition hover:border-teal-300/40">
+                <p class="text-sm text-teal-300">0{i + 1}</p>
+                <h3 class="mt-8 text-2xl font-semibold">{project.title}</h3>
+                <p class="mt-3 text-xs uppercase tracking-wider text-slate-400">{project.type}</p>
+                <p class="mt-6 grow leading-7 text-slate-300">{project.text}</p>
+                <a class="mt-8 w-fit font-semibold text-teal-300 hover:text-teal-200" href={project.href} target="_blank" rel="noopener noreferrer">{project.action} <span aria-hidden="true">↗</span></a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="connect" class="scroll-mt-24 border-t border-white/10 py-24">
+          <p class="text-xs uppercase tracking-[.2em] text-teal-300">06 / Connect</p>
+          <h2 class="mt-5 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Meaningful conversations. <span class="text-teal-300">New opportunities.</span></h2>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-400">Open to professional conversations around technology leadership, engineering, artificial intelligence, product innovation and international business.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="https://www.linkedin.com/in/hugohiraoka/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-teal-300 px-6 py-3 font-semibold text-slate-950 hover:bg-teal-200">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/hugohiraoka" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/20 px-6 py-3 font-medium hover:border-teal-300/70">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
       </main>
-      <footer class="flex flex-col gap-2 border-t border-white/10 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between"><span>© {new Date().getFullYear()} Hugo Hiraoka</span><span>Built with Astro · Hosted on Cloudflare Pages</span></footer>
+      <footer class="flex flex-wrap justify-between gap-3 border-t border-white/10 py-8 text-sm text-slate-500">
+        <span>© {new Date().getFullYear()} Hugo Hiraoka</span>
+        <span>Engineering · Technology · Business</span>
+      </footer>
     </div>
   </div>
 </BaseLayout>
