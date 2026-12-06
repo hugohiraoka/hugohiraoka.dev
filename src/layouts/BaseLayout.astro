@@ -1,6 +1,16 @@
 ---
 import '../styles/global.css';
-const { title = 'Hugo Hiraoka | Engineering, Software & AI', description = 'Engineering, software architecture, machine learning and product development by Hugo Hiraoka.' } = Astro.props;
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Hugo Hiraoka | Technology, Engineering & Global Business',
+  description = 'Hugo Hiraoka — technology executive and engineer with international experience in telecommunications, software engineering, artificial intelligence and business strategy.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://hugohiraoka.dev');
 ---
 <!doctype html>
 <html lang="en">
@@ -9,8 +19,18 @@ const { title = 'Hugo Hiraoka | Engineering, Software & AI', description = 'Engi
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#08111e" />
+    <meta name="author" content="Hugo Hiraoka" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={Astro.url.href} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hugo Hiraoka" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <title>{title}</title>
   </head>
   <body><slot /></body>
