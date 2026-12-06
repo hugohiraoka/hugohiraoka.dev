@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Static public asset. Keep the page usable even before the portrait is added.
+const hasPortrait = existsSync(resolve(process.cwd(), 'public/hugo-hiraoka.webp'));
 
 const navigation = [
   ['About', '#about'],
@@ -93,6 +98,19 @@ const projects = [
             </div>
           </div>
           <aside aria-label="Professional profile at a glance" class="border-y border-white/15 py-6 lg:border-y-0 lg:border-l lg:py-2 lg:pl-8">
+            {hasPortrait && (
+              <figure class="mb-7 max-w-[19rem] overflow-hidden rounded-xl border border-white/10 bg-[#101c2a]">
+                <img
+                  src="/hugo-hiraoka.webp"
+                  alt="Professional portrait of Hugo Hiraoka"
+                  width="720"
+                  height="960"
+                  loading="eager"
+                  decoding="async"
+                  class="aspect-[4/5] w-full object-cover object-[50%_40%]"
+                />
+              </figure>
+            )}
             <p class="text-xs uppercase tracking-[.2em] text-teal-300">An international career</p>
             <div class="mt-6 grid grid-cols-2 gap-5">
               <div><p class="text-5xl font-semibold tracking-tight text-slate-100">03</p><p class="mt-2 text-sm text-slate-400">Continents</p></div>
