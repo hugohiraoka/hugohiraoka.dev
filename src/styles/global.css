@@ -3,3 +3,23 @@
 body { margin: 0; background: #08111e; color: #f1f5f9; }
 ::selection { background: #5eead4; color: #08111e; }
 a:focus-visible { outline: 2px solid #5eead4; outline-offset: 4px; }
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: .5rem;
+  background: #5eead4;
+  color: #08111e;
+  padding: .75rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
