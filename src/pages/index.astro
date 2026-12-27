@@ -38,10 +38,30 @@ const roles = [
 ];
 
 const expertise = [
-  { title: 'Executive Leadership', text: 'Technology strategy, general management, marketing strategy and aligning technical capabilities with business objectives.', tags: ['Leadership', 'Management', 'Technology Strategy'] },
-  { title: 'Engineering & Telecommunications', text: 'Electrical engineering, satellite communications, wireless networks and complex technical systems.', tags: ['Satcom', 'Wireless Networks', 'Engineering'] },
-  { title: 'Software & Artificial Intelligence', text: 'Full-stack development, software architecture, machine learning and cloud-based applications.', tags: ['Software Architecture', 'AI/ML', 'Cloud'] },
-  { title: 'Business & Product Strategy', text: 'International market development, product management, customer experience and translating technology into business opportunities.', tags: ['Product Strategy', 'Market Development', 'MBA'] },
+  {
+    id: 'ai-data-science',
+    title: 'AI & Data Science',
+    text: 'Artificial intelligence, machine learning, data science, predictive analytics and intelligent automation.',
+    tags: ['Artificial Intelligence', 'Machine Learning', 'Data Science', 'Analytics', 'Automation'],
+  },
+  {
+    id: 'engineering-technology',
+    title: 'Engineering & Technology',
+    text: 'Full-stack software development, software architecture, electrical engineering, satellite communications and wireless networks.',
+    tags: ['Full-Stack Development', 'Software Architecture', 'Telecommunications', 'Electrical Engineering', 'Cloud Computing'],
+  },
+  {
+    id: 'product-innovation',
+    title: 'Product & Innovation',
+    text: 'Product management, product development, technology innovation and transforming ideas into commercially viable solutions.',
+    tags: ['Product Management', 'Product Development', 'Product Strategy', 'Innovation', 'Commercialization'],
+  },
+  {
+    id: 'business-leadership',
+    title: 'Business & Leadership',
+    text: 'Executive leadership, international market development, sales, marketing strategy and business management across diverse industries and cultures.',
+    tags: ['Executive Leadership', 'Sales', 'Market Development', 'Marketing Strategy', 'International Business'],
+  },
 ];
 
 const education = [
@@ -80,21 +100,23 @@ const projects = [
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[.18em] text-teal-300 sm:text-sm">
             <span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>
             <span>Engineering</span><span class="text-slate-500">/</span>
-            <span>Leadership</span><span class="text-slate-500">/</span>
-            <span>Global business</span>
+            <span>Intelligence</span><span class="text-slate-500">/</span>
+            <span>Innovation</span><span class="text-slate-500">/</span>
+            <span>Global Business</span>
           </div>
 
           <h1 id="hero-title" class="mt-7 text-[clamp(3.25rem,9.3vw,8.5rem)] font-semibold leading-[.94] tracking-[-.07em] text-slate-100">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
-          <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology executive &amp; engineer</p>
+          <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology Leader · Engineer · Business Strategist</p>
 
           <div class="mt-11 grid gap-7 border-t border-white/15 pt-8 md:grid-cols-[1.15fr_1fr] md:gap-12 lg:mt-14 lg:pt-10">
             <p class="text-[clamp(1.75rem,3.2vw,3.35rem)] font-medium leading-[1.12] tracking-[-.045em] text-slate-100">
               Engineering systems.<br />
               Building products.<br />
+              Harnessing intelligence.<br />
               <span class="text-teal-300">Developing markets.</span>
             </p>
             <div class="flex flex-col justify-center">
-              <p class="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">Bringing engineering, executive leadership and business strategy together across telecommunications, software and artificial intelligence.</p>
+              <p class="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">Bridging software development, artificial intelligence, data science and telecommunications with product innovation, sales, international market development and executive leadership.</p>
               <div class="mt-7 flex flex-wrap items-center gap-5">
                 <a href="#experience" class="inline-flex items-center gap-3 rounded-md bg-teal-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-200">Explore my background <span aria-hidden="true">↗</span></a>
                 <a href="#connect" class="border-b border-slate-500 pb-1 text-sm font-medium text-slate-100 transition hover:border-teal-300 hover:text-teal-300">Get in touch <span aria-hidden="true">↗</span></a>
@@ -125,10 +147,22 @@ const projects = [
               <h2 class="mt-4 text-4xl font-semibold tracking-tight">Beyond a single discipline.</h2>
             </div>
             <div class="space-y-6 text-lg leading-8 text-slate-300">
-              <p>My professional background brings together engineering, executive leadership, international business and technology development.</p>
-              <p>I approach technology not only as an engineering challenge, but also as an opportunity to develop products, create business value and solve meaningful problems.</p>
-              <p class="text-slate-400">My experience spans telecommunications, software systems, artificial intelligence, product management, market development and higher education.</p>
+              <p>My professional background spans the intersection of engineering, artificial intelligence, software development, product innovation and international business.</p>
+              <p>From identifying market opportunities and developing products to engineering technical solutions, commercializing technology and leading business operations, I bring a multidisciplinary perspective to the entire technology business lifecycle.</p>
+              <p class="text-slate-400">I combine technical depth with commercial understanding, international experience and executive leadership.</p>
             </div>
+          </div>
+          <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {expertise.map((item) => (
+              <a
+                href={`#${item.id}`}
+                class="group flex flex-col rounded-xl border border-white/10 bg-white/[.035] p-6 transition hover:border-teal-300/50"
+              >
+                <h3 class="text-xl font-semibold tracking-tight group-hover:text-teal-300">{item.title}</h3>
+                <p class="mt-4 grow text-sm leading-7 text-slate-400">{item.text}</p>
+                <p class="mt-5 text-sm font-medium text-teal-300">Explore expertise <span aria-hidden="true">↗</span></p>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -188,7 +222,7 @@ const projects = [
           <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Connecting disciplines.</h2>
           <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
             {expertise.map((item, i) => (
-              <article class="grid gap-4 py-7 md:grid-cols-[3rem_1fr_1.2fr] md:gap-6">
+              <article id={item.id} class="scroll-mt-24 grid gap-4 py-7 md:grid-cols-[3rem_1fr_1.2fr] md:gap-6">
                 <p class="pt-1 font-mono text-sm text-teal-300">0{i + 1}</p>
                 <h3 class="text-2xl font-semibold tracking-tight">{item.title}</h3>
                 <div>
