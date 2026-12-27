@@ -100,18 +100,17 @@ const projects = [
           <div class="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-12">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[.18em] text-teal-300 sm:text-sm">
-            <span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>
-            <span>Engineering</span><span class="text-slate-500">/</span>
-            <span>Intelligence</span><span class="text-slate-500">/</span>
-            <span>Innovation</span><span class="text-slate-500">/</span>
-            <span>Global Business</span>
-          </div>
-
-          <h1 id="hero-title" class="mt-7 text-[clamp(2.75rem,7.4vw,7rem)] font-semibold leading-[.94] tracking-[-.07em] text-slate-100">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
-          <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology Leader · Engineer · Business Strategist</p>
+                <span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>
+                <span>Engineering</span><span class="text-slate-500">/</span>
+                <span>Intelligence</span><span class="text-slate-500">/</span>
+                <span>Innovation</span><span class="text-slate-500">/</span>
+                <span>Global Business</span>
+              </div>
+              <h1 id="hero-title" class="mt-7 text-[clamp(2.75rem,7.4vw,7rem)] font-semibold leading-[.94] tracking-[-.07em] text-slate-100">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
+              <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology Leader · Engineer · Business Strategist</p>
             </div>
             <figure class="mx-auto w-full max-w-[15rem] md:mx-0 md:justify-self-end lg:max-w-[19rem]">
-              <img src="/hugo-hiraoka.webp" alt="Professional portrait of Hugo Hiraoka" width="720" height="960" fetchpriority="high" decoding="async" class="aspect-[3/4] h-auto w-full rounded-xl border border-white/15 object-cover" />
+              <img src="/hugo-hiraoka.webp" alt="Professional portrait of Hugo Hiraoka" width="720" height="960" fetchpriority="high" decoding="async" class="hero-portrait block h-auto w-full" />
             </figure>
           </div>
 
@@ -299,3 +298,15 @@ const projects = [
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  /* Fade the original photo's edges into the hero gradient without recoloring
+     the face or introducing a visible frame. The center stays fully opaque. */
+  .hero-portrait {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 76%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    mask-composite: intersect;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+  }
+</style>
