@@ -97,7 +97,9 @@ const projects = [
       <main id="main-content" tabindex="-1">
         <section aria-labelledby="hero-title" class="relative isolate pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24">
           <div class="pointer-events-none absolute -right-10 top-0 -z-10 hidden h-full w-2/5 opacity-30 lg:block" aria-hidden="true" style="background: repeating-linear-gradient(90deg, transparent 0, transparent 79px, rgba(94,234,212,.08) 80px), repeating-linear-gradient(0deg, transparent 0, transparent 79px, rgba(94,234,212,.08) 80px); mask-image: radial-gradient(ellipse at 70% 35%, #000, transparent 75%)"></div>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[.18em] text-teal-300 sm:text-sm">
+          <div class="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-12">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[.18em] text-teal-300 sm:text-sm">
             <span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>
             <span>Engineering</span><span class="text-slate-500">/</span>
             <span>Intelligence</span><span class="text-slate-500">/</span>
@@ -105,8 +107,13 @@ const projects = [
             <span>Global Business</span>
           </div>
 
-          <h1 id="hero-title" class="mt-7 text-[clamp(3.25rem,9.3vw,8.5rem)] font-semibold leading-[.94] tracking-[-.07em] text-slate-100">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
+          <h1 id="hero-title" class="mt-7 text-[clamp(2.75rem,7.4vw,7rem)] font-semibold leading-[.94] tracking-[-.07em] text-slate-100">Hugo Hiraoka<span class="text-teal-300">.</span></h1>
           <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology Leader · Engineer · Business Strategist</p>
+            </div>
+            <figure class="mx-auto w-full max-w-[15rem] md:mx-0 md:justify-self-end lg:max-w-[19rem]">
+              <img src="/hugo-hiraoka.webp" alt="Professional portrait of Hugo Hiraoka" width="720" height="960" fetchpriority="high" decoding="async" class="aspect-[3/4] h-auto w-full rounded-xl border border-white/15 object-cover" />
+            </figure>
+          </div>
 
           <div class="mt-11 grid gap-7 border-t border-white/15 pt-8 md:grid-cols-[1.15fr_1fr] md:gap-12 lg:mt-14 lg:pt-10">
             <p class="text-[clamp(1.75rem,3.2vw,3.35rem)] font-medium leading-[1.12] tracking-[-.045em] text-slate-100">
