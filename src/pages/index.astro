@@ -300,13 +300,8 @@ const projects = [
 </BaseLayout>
 
 <style>
-  /* Fade the original photo's edges into the hero gradient without recoloring
-     the face or introducing a visible frame. The center stays fully opaque. */
   .hero-portrait {
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 76%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
-    mask-composite: intersect;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
+    border-radius: 1.5rem;
+    display: block;
   }
 </style>
