@@ -110,7 +110,7 @@ const projects = [
               <p class="mt-5 text-lg font-medium tracking-tight text-slate-300 sm:text-2xl">Technology Leader · Engineer · Business Strategist</p>
             </div>
             <figure class="mx-auto w-full max-w-[15rem] md:mx-0 md:justify-self-end lg:max-w-[19rem]">
-              <img src="/hugo-portrait-transparent.webp" alt="Professional portrait of Hugo Hiraoka" width="1086" height="1448" fetchpriority="high" decoding="async" class="block h-auto w-full" />
+              <img src="/hugo-portrait-transparent.webp" alt="Professional portrait of Hugo Hiraoka" width="1086" height="1448" fetchpriority="high" decoding="async" class="hero-portrait block h-auto w-full" />
             </figure>
           </div>
 
@@ -299,3 +299,10 @@ const projects = [
   </div>
 </BaseLayout>
 
+
+<style>
+  .hero-portrait {
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  }
+</style>
