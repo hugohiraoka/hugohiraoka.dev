@@ -1,10 +1,9 @@
 @import "tailwindcss";
-:root { color-scheme: light; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; scroll-behavior: smooth; }
-body { margin: 0; background: #f5f2eb; color: #20231f; }
-h1, h2, h3, .font-editorial { font-family: Georgia, "Times New Roman", serif; }
-::selection { background: #ddc3b5; color: #20231f; }
-a:focus-visible { outline: 2px solid #a04935; outline-offset: 4px; }
-.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(-200%); border-radius: .35rem; background: #a04935; color: white; padding: .75rem 1rem; font-weight: 600; }
+:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; scroll-behavior: smooth; }
+body { margin: 0; background: #17121f; color: #f6f4ff; }
+::selection { background: #d6ff5c; color: #17121f; }
+a:focus-visible { outline: 2px solid #d6ff5c; outline-offset: 4px; }
+.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(-200%); border-radius: .35rem; background: #d6ff5c; color: #17121f; padding: .75rem 1rem; font-weight: 600; }
 .skip-link:focus { transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
