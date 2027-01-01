@@ -157,18 +157,6 @@ const projects = [
               <p>I hold a B.S. in Electrical Engineering and an MBA, with additional education in mobile app development, wireless networks, and AI and machine learning. My experience spans North America, Latin America, and Asia; today, I focus on building startups and AI-driven products.</p>
             </div>
           </div>
-          <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {expertise.map((item) => (
-              <a
-                href={`#${item.id}`}
-                class="group flex flex-col rounded-2xl border border-[#252b35]/15 bg-[#f6f6f8] p-6 transition hover:border-[#573d79]/50"
-              >
-                <h3 class="text-xl font-semibold tracking-tight group-hover:text-[#573d79]">{item.title}</h3>
-                <p class="mt-4 grow text-sm leading-7 text-[#555e69]">{item.text}</p>
-                <p class="mt-5 text-sm font-medium text-[#573d79]">Explore expertise <span aria-hidden="true">↗</span></p>
-              </a>
-            ))}
-          </div>
         </section>
 
         <section id="experience" class="scroll-mt-24 border-t border-[#252b35]/15 py-20">
