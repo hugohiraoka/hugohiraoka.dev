@@ -68,20 +68,30 @@ const projects = [
   <div class="relative min-h-screen overflow-hidden">
     
     <div class="relative mx-auto max-w-7xl px-6 sm:px-10">
-      <header class="flex flex-wrap items-center justify-between gap-5 border-b border-[#252b35]/15 py-7">
+      <header class="relative flex flex-wrap items-center justify-between gap-4 border-b border-[#252b35]/15 py-5 sm:py-7">
         <a href="/" aria-label="Home" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#087b80] bg-white text-lg font-extrabold tracking-tight text-[#087b80] transition hover:bg-[#087b80]/5">HH</a>
-        <div class="flex w-full flex-wrap items-center gap-x-5 gap-y-3 lg:w-auto lg:justify-end">
-          <nav aria-label="Primary navigation" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-[#404651] sm:gap-x-7">
+        <div class="ml-auto flex items-center gap-2 lg:ml-0 lg:gap-5">
+          <details class="group relative lg:hidden">
+            <summary class="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-[#252b35]/15 px-3 text-sm font-medium text-[#404651] transition hover:border-[#087b80]/50 hover:text-[#087b80] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087b80] [&::-webkit-details-marker]:hidden">
+              <svg class="h-4 w-4 group-open:hidden" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              <svg class="hidden h-4 w-4 group-open:block" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              <span>Menu</span>
+            </summary>
+            <nav aria-label="Primary navigation" class="absolute right-0 top-full z-20 mt-3 flex min-w-48 flex-col rounded-xl border border-[#252b35]/15 bg-white p-2 text-sm text-[#404651] shadow-lg shadow-[#20232a]/10">
+              {navigation.map(([label, href]) => <a class="rounded-lg px-3 py-2.5 transition hover:bg-[#087b80]/5 hover:text-[#087b80] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#087b80]" href={href}>{label}</a>)}
+            </nav>
+          </details>
+          <nav aria-label="Primary navigation" class="hidden items-center gap-x-5 text-sm text-[#404651] lg:flex xl:gap-x-7">
             {navigation.map(([label, href]) => <a class="transition hover:text-[#573d79]" href={href}>{label}</a>)}
           </nav>
-              <nav aria-label="Professional profiles" class="flex items-center gap-2 text-[#555e69]">
-                <a href="https://www.linkedin.com/in/hugohiraoka/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn" class="inline-flex h-11 w-11 items-center justify-center rounded-md transition hover:text-[#573d79]">
+              <nav aria-label="Professional profiles" class="flex items-center gap-0 text-[#555e69] sm:gap-1">
+                <a href="https://www.linkedin.com/in/hugohiraoka/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn" class="inline-flex h-9 w-9 items-center justify-center rounded-md transition hover:text-[#573d79] sm:h-11 sm:w-11">
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3" /><path d="M7 10v7M7 7v.01M11 17v-7m0 3a3 3 0 0 1 6 0v4" /></svg>
                 </a>
-                <a href="https://github.com/hugohiraoka" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub" class="inline-flex h-11 w-11 items-center justify-center rounded-md transition hover:text-[#573d79]">
+                <a href="https://github.com/hugohiraoka" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub" class="inline-flex h-9 w-9 items-center justify-center rounded-md transition hover:text-[#573d79] sm:h-11 sm:w-11">
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.2 5.2 0 0 0-.1-4s-1.2-.4-4 1.5a13.8 13.8 0 0 0-7.2 0C5.2-.2 4 0 4 0a5.2 5.2 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3a3.4 3.4 0 0 0-1 2.6V22" transform="translate(0 1) scale(.92)" /></svg>
                 </a>
-                <a href="https://sites.google.com/view/hugohiraoka/home" target="_blank" rel="noopener noreferrer" aria-label="Additional professional profile (opens in a new tab)" title="Additional professional profile" class="inline-flex h-11 w-11 items-center justify-center rounded-md transition hover:text-[#573d79]">
+                <a href="https://sites.google.com/view/hugohiraoka/home" target="_blank" rel="noopener noreferrer" aria-label="Additional professional profile (opens in a new tab)" title="Additional professional profile" class="inline-flex h-9 w-9 items-center justify-center rounded-md transition hover:text-[#573d79] sm:h-11 sm:w-11">
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg>
                 </a>
               </nav>
@@ -96,7 +106,7 @@ const projects = [
             <figure class="ml-4 h-28 w-28 overflow-hidden rounded-full border-2 border-[#e3e5e8] bg-white sm:ml-6 sm:h-36 sm:w-36">
               <img src="/hugo-portrait-transparent.webp" alt="Professional portrait of Hugo Hiraoka" width="1086" height="1448" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-[center_35%]" />
             </figure>
-            <h1 id="hero-title" class="mt-5 text-[clamp(3rem,7vw,6.5rem)] font-bold leading-[.96] tracking-[-.06em] text-[#20232a]">Hugo Hiraoka</h1>
+            <h1 id="hero-title" class="mt-5 text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1] tracking-[-.055em] text-[#20232a]">Hugo Hiraoka</h1>
             <p class="mt-4 text-base font-normal leading-relaxed text-[#404651] sm:text-lg">Startup Founder · AI &amp; Machine Learning · Software &amp; Telecom Engineer</p>
             <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium tracking-wide text-[#573d79]">
               {['AI, ML & Data Science', 'MLOps', 'Software Development', 'Product & Market Development', 'Telecom'].map((label) => (
