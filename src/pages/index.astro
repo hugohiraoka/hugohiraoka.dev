@@ -145,37 +145,31 @@ const projects = [
           </div>
         </section>
 
-        <section id="experience" class="scroll-mt-24 border-t border-[#252b35]/15 py-20">
+        <section id="experience" class="scroll-mt-24 border-t border-[#252b35]/15 py-14 sm:py-16">
           <p class="text-xs uppercase tracking-[.2em] text-[#573d79]">02 / Experience</p>
           <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Experience across technology and business.</h2>
           <p class="mt-6 max-w-3xl text-lg leading-8 text-[#404651]">International experience across North America, Latin America and Asia, spanning engineering, product development, market development and leadership.</p>
-          <div class="mt-14 grid gap-10 md:grid-cols-[1fr_1.3fr]">
-            <div>
-              <h3 class="text-2xl font-semibold">Leadership across technology and business.</h3>
-              <p class="mt-5 leading-7 text-[#555e69]">Experience across executive management, technology strategy, marketing, product development and academia provides a multidisciplinary perspective on organizational challenges.</p>
-            </div>
-            <div>
-              <p class="mb-3 text-xs uppercase tracking-widest text-[#573d79]">Selected career roles</p>
-              <ul class="divide-y divide-[#252b35]/15">
-                {roles.map((role) => <li class="py-4 text-xl font-medium tracking-tight text-[#20232a]">{role}</li>)}
-              </ul>
-            </div>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {roles.map((role, i) => (
+              <article class="rounded-xl border border-[#252b35]/15 bg-[#f6f6f8] p-5">
+                <p class="font-mono text-xs tracking-widest text-[#087b80]">0{i + 1}</p>
+                <h3 class="mt-3 text-lg font-semibold leading-snug tracking-tight">{role}</h3>
+              </article>
+            ))}
           </div>
         </section>
 
         <section id="expertise" class="scroll-mt-24 border-t border-[#252b35]/15 py-14 sm:py-16">
           <p class="text-xs uppercase tracking-[.2em] text-[#573d79]">03 / Expertise</p>
           <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Connecting disciplines.</h2>
-          <div class="mt-7 divide-y divide-[#252b35]/15 border-y border-[#252b35]/15">
+          <div class="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {expertise.map((item, i) => (
-              <article id={item.id} class="scroll-mt-24 grid gap-4 py-5 md:grid-cols-[3rem_1fr_1.2fr] md:gap-6">
-                <p class="pt-1 font-mono text-sm text-[#573d79]">0{i + 1}</p>
-                <h3 class="text-2xl font-semibold tracking-tight">{item.title}</h3>
-                <div>
-                  <p class="leading-7 text-[#555e69]">{item.text}</p>
-                  <div class="mt-4 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => <span class="rounded-full border border-[#252b35]/15 px-3 py-1 text-xs text-[#404651]">{tag}</span>)}
-                  </div>
+              <article id={item.id} class="scroll-mt-24 rounded-xl border border-[#252b35]/15 bg-[#f6f6f8] p-5">
+                <p class="font-mono text-xs tracking-widest text-[#087b80]">0{i + 1}</p>
+                <h3 class="mt-3 text-xl font-semibold tracking-tight">{item.title}</h3>
+                <p class="mt-3 text-sm leading-6 text-[#555e69]">{item.text}</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => <span class="rounded-full border border-[#252b35]/10 bg-white/70 px-2.5 py-1 text-[11px] text-[#404651]">{tag}</span>)}
                 </div>
               </article>
             ))}
